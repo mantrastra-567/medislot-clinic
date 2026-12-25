@@ -1,0 +1,13 @@
+async function uploadImage(selectedFile) {
+    const formData = new FormData();
+
+    // BUG: Backend expects "image", not "file"
+    formData.append("file", selectedFile);
+
+    const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    return await response.json();
+}
